@@ -1,36 +1,39 @@
-import { AuthProvider, useAuth } from '../context/AuthContext';
-import { Slot, useRouter, useSegments } from 'expo-router';
-import { useEffect } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { FontAwesome } from '@expo/vector-icons';
+import { Tabs } from 'expo-router';
+import React from 'react';
+import { Alert, Button } from 'react-native';
+import { supabase } from '../../lib/supabase';
 
-const InitialLayout = () => {
-  const { session, loading } = useAuth();
-  const segments = useSegments();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (loading) return;
-
-    const inTabsGroup = segments[0] === '(tabs)';
-
-    if (session && !inTabsGroup) {
-      router.replace('/(tabs)/');
-    } else if (!session && inTabsGroup) {
-      router.replace('/');
+export default function TabsLayout() {
+  const handleSignOut = async () => {
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        Alert.alert('Sign Out Error', error.message);
+      }
+    } catch (e: any) {
+      Alert.alert('Sign Out Error', e.message);
     }
-  }, [session, loading]);
+  };
 
-  if (loading) {
-    return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><ActivityIndicator /></View>;
-  }
-
-  return <Slot />;
-};
-
-export default function RootLayout() {
   return (
-    <AuthProvider>
-      <InitialLayout />
-    </AuthProvider>
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: 'blue',
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Supa Tasks',
+          tabBarIcon: ({ color }) => (
+            <FontAwesome size={28} name="tasks" color={color} />
+          ),
+          headerRight: () => (
+            <Button onPress={handleSignOut} title="Sign Out" color="#f00" />
+          ),
+        }}
+      />
+    </Tabs>
   );
 }

@@ -1,34 +1,35 @@
-import { AuthProvider, useAuth } from '../context/AuthContext';
 import { Slot, useRouter, useSegments } from 'expo-router';
-import { useEffect } from 'react';
-import { ActivityIndicator, View, StyleSheet } from 'react-native';
+import React, { useEffect } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { AuthProvider, useAuth } from '../context/AuthContext';
 
 const InitialLayout = () => {
-  const { session, loading } = useAuth();
-  const segments = useSegments();
+  const { user, loading } = useAuth();
   const router = useRouter();
+  const segments = useSegments();
 
   useEffect(() => {
-    if (loading) return;
+    if (loading) {
+      return;
+    }
 
     const inTabsGroup = segments[0] === '(tabs)';
 
-    if (session && !inTabsGroup) {
-      router.replace('/(tabs)/');
+    if (!user && !inTabsGroup) {
+      router.replace('/sign-in');
     } 
-    else if (!session && inTabsGroup) {
-      router.replace('/');
+    else if (user && !inTabsGroup) {
+      router.replace('/(tabs)');
     }
-  }, [session, loading, segments, router]); 
+  }, [user, loading, segments, router]);
 
   if (loading) {
     return (
-      <View style={styles.loadingContainer}>
+      <View style={styles.container}>
         <ActivityIndicator size="large" />
       </View>
     );
   }
-
   return <Slot />;
 };
 
@@ -41,7 +42,7 @@ export default function RootLayout() {
 }
 
 const styles = StyleSheet.create({
-  loadingContainer: {
+  container: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
