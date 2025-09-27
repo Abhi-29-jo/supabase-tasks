@@ -1,50 +1,25 @@
-# Welcome to your Expo app 👋
+# Supa Tasks: A React Native & Supabase Task App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
-## Get started
+A modern, cross-platform task management application built with **React Native (Expo)** on the frontend and **Supabase** for a powerful, scalable backend. This project serves as a comprehensive template for building mobile apps featuring user authentication, real-time database interactions, and robust error handling.
 
-1. Install dependencies
+## ✅ Features
 
-   ```bash
-   npm install
-   ```
+-   **Secure User Authentication:** Full sign-up, sign-in, and sign-out functionality using Supabase Auth.
+-   **Full CRUD for Tasks:** Create, Read, Update (toggle completion), and Delete tasks.
+-   **Optimistic UI Updates:** The user interface responds instantly to actions for a snappy, native-like feel. If a backend operation fails, the UI gracefully reverts to its previous state.
+-   **File-Based Routing:** Uses Expo Router for clean, intuitive navigation and protected routes.
+-   **RPC Function:** Demonstrates calling a PostgreSQL function (`mark_all_completed`) directly from the app for bulk operations.
+-   **Live Search:** Filter tasks in real-time with a client-side search implementation.
+-   **Environment Variable Management:** Securely handles API keys using a `.env` file.
 
-2. Start the app
+## 🛠️ Tech Stack
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+-   **Frontend:** [React Native](https://reactnative.dev/) via [Expo](https://expo.dev/)
+-   **Backend-as-a-Service:** [Supabase](https://supabase.com/)
+    -   **Authentication:** Supabase Auth
+    -   **Database:** Supabase Postgres DB
+    -   **Serverless Functions:** Supabase Edge Functions (via RPC)
+-   **Navigation:** [Expo Router](https://docs.expo.dev/router/introduction/)
+-   **State Management:** React Hooks (`useState`, `useEffect`, `useMemo`)
+-   **Type Safety:** TypeScript
